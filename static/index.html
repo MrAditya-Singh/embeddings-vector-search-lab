@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <meta name="description" content="Explore text embeddings and search a persistent vector index in this interactive Generative AI lab.">
+    <title>Embedding Search Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Embedding Search Lab home">
+        <span class="brand-mark">V</span><span>VECTOR<span class="brand-muted">FIELD</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="provider-pill"><span class="status-dot"></span><span id="provider-name">Connecting</span></span>
+        <span class="index-count" id="index-count">Loading index...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> GENERATIVE AI · HANDS-ON LAB</div>
+        <h1>Find meaning<br>in the <span>nearest vectors.</span></h1>
+        <p>Turn text into numbers, save it in a vector index, and retrieve the passages closest to your question.</p>
+        <div class="hero-tags"><span>01 / EMBED</span><span>02 / INDEX</span><span>03 / RETRIEVE</span></div>
+      </section>
+
+      <section class="lab-grid" aria-label="Embedding search workspace">
+        <div class="search-panel panel">
+          <div class="panel-topline"><span class="step-tag">01 — RETRIEVE</span><span class="live-indicator">LIVE INDEX</span></div>
+          <h2>Ask your knowledge base</h2>
+          <p class="panel-copy">Search with a question or phrase. Results are ranked by cosine similarity.</p>
+          <form id="search-form">
+            <label class="sr-only" for="query">Search query</label>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="query" name="query" maxlength="2000" placeholder="How can an AI answer from my documents?" required>
+              <button type="submit" class="search-button" id="search-button">Search <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="search-options">
+              <span>TOP MATCHES</span>
+              <label for="top-k">Show <select id="top-k" name="top_k"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="10">10</option></select></label>
+            </div>
+          </form>
+          <p id="search-error" class="error-message" role="alert" hidden></p>
+          <div id="results" class="results" aria-live="polite">
+            <div class="empty-state"><span class="empty-glyph">↳</span><span>Try a question to explore the sample knowledge base.</span></div>
+          </div>
+        </div>
+
+        <aside class="right-column">
+          <section class="add-panel panel">
+            <div class="panel-topline"><span class="step-tag">02 — ADD KNOWLEDGE</span><span class="add-glyph" aria-hidden="true">+</span></div>
+            <h2>Index a document</h2>
+            <p class="panel-copy">Each note becomes a vector plus searchable metadata in SQLite.</p>
+            <form id="document-form">
+              <label for="doc-title">TITLE</label>
+              <input id="doc-title" name="title" maxlength="160" placeholder="e.g. Our RAG architecture" required>
+              <label for="doc-content">CONTENT</label>
+              <textarea id="doc-content" name="content" maxlength="12000" rows="4" placeholder="Add a useful passage to the knowledge base..." required></textarea>
+              <button type="submit" class="secondary-button" id="add-button">Create embedding <span aria-hidden="true">↗</span></button>
+              <p id="document-error" class="error-message" role="alert" hidden></p>
+            </form>
+          </section>
+          <section class="concept-panel">
+            <span class="step-tag">THE CONCEPT</span>
+            <h3>Words become geometry.</h3>
+            <p>Embeddings map text into a numeric space. Similarity search compares vector directions to find relevant content, even when a question is phrased differently.</p>
+            <div class="vector-visual" aria-hidden="true">
+              <span class="vector-axis axis-x"></span><span class="vector-axis axis-y"></span>
+              <span class="vector-line line-a"></span><span class="vector-line line-b"></span>
+              <span class="vector-dot dot-a"></span><span class="vector-dot dot-b"></span><span class="vector-dot dot-c"></span>
+              <span class="vector-caption">VECTOR SPACE / 2D PROJECTION</span>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="collection-section">
+        <div class="collection-heading">
+          <div><span class="step-tag">03 — YOUR COLLECTION</span><h2>Indexed documents</h2></div>
+          <span id="collection-total" class="collection-total">0 NOTES</span>
+        </div>
+        <div id="document-list" class="document-list"></div>
+      </section>
+
+      <section class="learning-strip" aria-label="What this lab demonstrates">
+        <article><span>01 / REPRESENTATION</span><h3>Embeddings</h3><p>Text becomes a fixed-length numeric vector. The provider and model define the vector space.</p></article>
+        <article><span>02 / RETRIEVAL</span><h3>Cosine similarity</h3><p>Rank passages by vector direction. Scores measure proximity, not truth or answer quality.</p></article>
+        <article><span>03 / RAG FOUNDATION</span><h3>Context retrieval</h3><p>Relevant passages can become grounding context for a separate language-model generation step.</p></article>
+      </section>
+    </main>
+    <footer><span>VECTORFIELD <span class="footer-divider">/</span> EMBEDDINGS & VECTOR SEARCH</span><span>Small local index. Inspectable retrieval. Clear limitations.</span></footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
